@@ -17,7 +17,7 @@ const getHTML = async (url) => {
     const page = await browser.newPage();
     await page.setUserAgent(`${userAgent} - dashlord`);
     await page.goto(url);
-    await page.waitForTimeout(5000); // wait some time, some SPA may load asynchronously (ex: angular)
+    await new Promise((resolve) => setTimeout(resolve, 5000)); // wait some time, some SPA may load asynchronously (ex: angular)
     const frame = await page.mainFrame();
     html = await frame.content();
   } catch (e) {

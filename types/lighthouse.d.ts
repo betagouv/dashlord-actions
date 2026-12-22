@@ -10,7 +10,8 @@ type LighthouseReportCategoryKey =
   | "accessibility"
   | "best-practices"
   | "seo"
-  | "pwa";
+  | "agentic-browsing"
+  | "pwa"; // removed in Lighthouse 12, still present in old results
 
 type LighthouseReportCategories = Record<
   LighthouseReportCategoryKey,

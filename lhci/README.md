@@ -8,7 +8,7 @@ Collect LHCI results for any URL
 jobs:
   html:
     steps:
-      - uses: "socialgouv/dashlord-actions/lhci@v1"
+      - uses: "betagouv/dashlord-actions/lhci@main"
         with:
           url: ${{ matrix.url }}
           # optionals

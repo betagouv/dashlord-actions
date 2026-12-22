@@ -16,14 +16,14 @@ jobs:
     runs-on: ubuntu-latest
     name: get-html action
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v5
       - shell: bash
         run: |
           ls -la
       - uses: ./get-html
         name: test some URL
         with:
-          url: https://opentermsarchive.org
+          url: https://beta.gouv.fr
           output: result.html
       - shell: bash
         run: |

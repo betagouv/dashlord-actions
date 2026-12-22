@@ -25,7 +25,7 @@ getHTML("https://wikipedia.org").then(console.log);
 jobs:
   html:
     steps:
-      - uses: "socialgouv/dashlord-actions/get-html@v1"
+      - uses: "betagouv/dashlord-actions/get-html@main"
         with:
           url: https://wikipedia.org
           # optionals

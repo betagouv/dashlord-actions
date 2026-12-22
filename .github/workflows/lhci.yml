@@ -16,18 +16,24 @@ jobs:
     runs-on: ubuntu-latest
     name: lhci action
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v5
       - uses: ./lhci
         with:
-          url: https://opentermsarchive.org,https://domifa.fabrique.social.gouv.fr
+          url: https://beta.gouv.fr,https://deveco.incubateur.anct.gouv.fr
           language: fr
       - shell: bash
-        name: test url with french redirection
+        name: test first URL
         run: |
           ls .lighthouseci
-          cat .lighthouseci/*.json | grep '"finalUrl": "https://opentermsarchive.org/fr/"'
+          cat .lighthouseci/*.json | grep '"finalUrl": "https://beta.gouv.fr/"'
       - shell: bash
         name: test second URL
         run: |
-          ls .lighthouseci
-          cat .lighthouseci/*.json | grep '"finalUrl": "https://domifa.fabrique.social.gouv.fr/"'
+          cat .lighthouseci/*.json | grep '"finalUrl": "https://deveco.incubateur.anct.gouv.fr/"'
+      - shell: bash
+        name: test data used by the report
+        run: |
+          jq -s -e 'length == 2 and all(.[];
+            (.categories.performance.score != null)
+            and (.audits.metrics.details.items[0].firstContentfulPaint > 0)
+            and (.audits.diagnostics.details.items[0].numRequests > 0))' .lighthouseci/lhr-*.json
